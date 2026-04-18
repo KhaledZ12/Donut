@@ -1,0 +1,481 @@
+/* ─── Theme Variables ─── */
+.pageStrawberry {
+  --bg: #f5bec4;
+  --accent: #e8566e;
+  --accent-hover: #c93d55;
+  --text-dark: #1a0a0e;
+  --text-mid: #6b2535;
+  --glow: rgba(232,86,110,0.28);
+}
+.pageBlueberry {
+  --bg: #c8dff0;
+  --accent: #3a8fc0;
+  --accent-hover: #2874a6;
+  --text-dark: #091c2e;
+  --text-mid: #1d5070;
+  --glow: rgba(58,143,192,0.26);
+}
+.pageChocolate {
+  --bg: #ede0d4;
+  --accent: #7a4f2f;
+  --accent-hover: #5e3b20;
+  --text-dark: #1e0f05;
+  --text-mid: #4e3020;
+  --glow: rgba(122,79,47,0.24);
+}
+
+/* ─── Page Shell ─── */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+  transition: background 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+/* ══════════════════════════════
+   NAVBAR
+══════════════════════════════ */
+.navbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 52px;
+}
+
+/* Logo: donut image + text */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-dark);
+}
+
+.logoDonutWrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.35);
+  /* Slight glow ring matching the accent */
+  box-shadow: 0 0 0 2.5px rgba(255,255,255,0.6), 0 3px 12px var(--glow);
+  transition: box-shadow 0.4s, transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logoDonutWrap:hover { transform: rotate(20deg); }
+
+.logoDonutImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.logoText {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  transition: color 0.4s;
+}
+
+/* Nav links */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navLinks a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.88rem;
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
+}
+.navLinks a:hover { opacity: 1; color: var(--accent); }
+
+.navCta {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 9px 22px !important;
+  border-radius: 50px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  font-size: 0.85rem !important;
+  transition: background 0.3s !important;
+  box-shadow: 0 4px 16px var(--glow);
+}
+.navCta:hover { background: var(--accent-hover) !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: 30;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+
+/* ══════════════════════════════
+   MOBILE MENU OVERLAY
+══════════════════════════════ */
+.mobileMenu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 25;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.mobileMenu.open { display: flex; animation: fadeSlide 0.22s ease; }
+.mobileMenu a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.mobileMenu a:hover { color: var(--accent); }
+.mobileMenuCta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-size: 1rem !important;
+}
+.mobileClose {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text-dark);
+  line-height: 1;
+}
+
+/* ══════════════════════════════
+   HERO LAYOUT
+   Left: 42% | Right: 58%
+   Matches design grid exactly
+══════════════════════════════ */
+.hero {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding-left: 52px;
+  min-height: calc(100vh - 74px);
+}
+
+/* ── LEFT column ── */
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  padding-right: 20px;
+  padding-bottom: 28px;
+}
+
+.heroTitle {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  line-height: 1.05;
+  color: var(--text-dark);
+  transition: color 0.45s;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.heroDesc {
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+  max-width: 265px;
+  font-weight: 500;
+  margin-bottom: 22px;
+  transition: color 0.45s;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 11px 26px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 5px 18px var(--glow);
+  font-family: inherit;
+}
+.btnPrimary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.55);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0,0,0,0.18);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  font-family: inherit;
+}
+.btnSecondary:hover { border-color: var(--accent); background: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+/* ── Thumbnails ── */
+.thumbnails {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/*
+  Circular thumbnail buttons.
+  The donut image (PNG with transparent BG) sits on a white circle.
+  Active state gets accent-coloured ring.
+*/
+.thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  background: rgba(255,255,255,0.55);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 6px;          /* inner padding so donut doesn't touch the circle edge */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, transform 0.25s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* keep aspect ratio; transparent BG shows through */
+  display: block;
+  transition: transform 0.3s;
+}
+
+.thumb:hover { transform: scale(1.1); box-shadow: 0 6px 20px var(--glow); }
+.thumb:hover .thumbImg { transform: scale(1.06); }
+
+.thumbActive {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px var(--glow);
+  transform: scale(1.08);
+  background: rgba(255,255,255,0.75);
+}
+
+/* ══════════════════════════════
+   RIGHT column – hero donut
+   Donut = ~44vw wide, capped 520px
+   Shifted right 6% to mimic design overflow
+══════════════════════════════ */
+.heroRight {
+  position: relative;
+  height: 100%;
+  min-height: calc(100vh - 74px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutStage {
+  position: relative;
+  width: clamp(300px, 44vw, 520px);
+  aspect-ratio: 1 / 1;
+  transform: translateX(6%);     /* slight right overflow like in the design */
+}
+
+.donutGlowDisc {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 52%, var(--glow) 0%, transparent 65%);
+  transition: background 0.5s;
+  animation: glowPulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/*
+  The main donut hero image.
+  PNG has transparent background so it floats cleanly over the page bg.
+  object-fit: contain preserves the donut's circular silhouette.
+*/
+.mainDonutImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  display: block;
+  /* Enhanced shadow with more depth */
+  filter: drop-shadow(0 40px 80px var(--glow)) drop-shadow(0 12px 30px rgba(0,0,0,0.25)) drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  transition: filter 0.5s;
+}
+
+/* Animation states */
+.animFloat  { animation: floatDonut 5s ease-in-out infinite; }
+.animExit   { animation: donutExit  0.28s ease forwards; }
+.animEnter  { animation: donutEnter 0.34s ease forwards; }
+
+/* ── Floating decorations ── */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+.leafTL { top: 13%; left: 4%;  width: 46px; animation: leafWave 5s ease-in-out infinite; }
+.leafBR { bottom: 15%; right: 2%; width: 38px; animation: leafWave 5s ease-in-out infinite 1.3s; }
+.leafTR { top: 22%;  right: 7%; width: 30px; animation: leafWave 5s ease-in-out infinite 0.7s; }
+.berryTR { top: 8%;    right: 11%; animation: berryFloat 4s ease-in-out infinite; }
+.berryBL { bottom: 19%; left: 0%;  animation: berryFloat 4s ease-in-out infinite 1.8s; }
+
+/* ══════════════════════════════
+   KEYFRAMES
+══════════════════════════════ */
+@keyframes floatDonut {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-22px); }
+}
+@keyframes donutExit {
+  0%   { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.68) rotate(12deg); }
+}
+@keyframes donutEnter {
+  0%   { opacity: 0; transform: scale(0.68) rotate(-12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.88; transform: scale(1.07); }
+}
+@keyframes leafWave {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50%       { transform: rotate(8deg) translateY(-10px); }
+}
+@keyframes berryFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(14deg); }
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heroLeft > * { animation: slideIn 0.5s ease both; }
+.heroLeft > *:nth-child(1) { animation-delay: 0.04s; }
+.heroLeft > *:nth-child(2) { animation-delay: 0.12s; }
+.heroLeft > *:nth-child(3) { animation-delay: 0.20s; }
+.heroLeft > *:nth-child(4) { animation-delay: 0.28s; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 960px) {
+  .navbar { padding: 16px 28px; }
+  .navLinks { display: none; }
+  .hamburger { display: flex; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 0 24px 36px;
+    min-height: auto;
+  }
+
+  .heroRight {
+    order: -1;
+    min-height: unset;
+    height: auto;
+    padding: 24px 0 8px;
+  }
+
+  .donutStage {
+    width: min(70vw, 290px);
+    transform: translateX(0);
+  }
+
+  .heroLeft { padding-right: 0; padding-bottom: 16px; }
+  .heroTitle { font-size: clamp(2rem, 6.5vw, 2.8rem); margin-bottom: 10px; }
+  .heroDesc  { max-width: 100%; margin-bottom: 16px; }
+  .heroBtns  { margin-bottom: 26px; }
+
+  .thumb { width: 64px; height: 64px; }
+
+  .leafTR  { display: none; }
+  .berryBL { display: none; }
+}
+
+@media (max-width: 540px) {
+  .navbar { padding: 13px 18px; }
+  .hero   { padding: 0 18px 26px; }
+
+  .donutStage { width: min(68vw, 220px); }
+  .heroTitle  { font-size: 1.85rem; }
+
+  .thumb { width: 56px; height: 56px; padding: 5px; }
+  .thumbnails { gap: 10px; }
+
+  .btnPrimary, .btnSecondary { font-size: 0.8rem; padding: 10px 18px; }
+  .heroBtns { gap: 9px; margin-bottom: 20px; }
+
+  .leafTL  { display: none; }
+  .leafBR  { display: none; }
+  .berryTR { display: none; }
+}
